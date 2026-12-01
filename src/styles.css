@@ -994,8 +994,8 @@ img {
 }
 
 .subhero__card--lineup {
-  width: min(320px, 100%);
-  aspect-ratio: 3 / 4;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
   background: #d6d0c8;
 }
 

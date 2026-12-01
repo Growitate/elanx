@@ -8,10 +8,11 @@ import iconInstagramImg from '../assets/icon-instagram.png'
 import iconWhatsappImg from '../assets/icon-whatsapp.png'
 import bentoGardenLineupImg from '../assets/bento-garden-lineup.webp'
 import bentoTableTrioImg from '../assets/bento-table-trio.webp'
-import bentoGoldenStackImg from '../assets/bento-golden-stack.webp'
+import bentoLaimoonHandImg from '../assets/bento-laimoon-hand.webp'
+import bentoCitrusFlatlayImg from '../assets/bento-citrus-flatlay.webp'
 import bentoFlatlayImg from '../assets/bento-flatlay-ingredients.webp'
 import flavorColaImg from '../assets/flavor-cola.webp'
-import flavorLemonImg from '../assets/flavor-lemon.webp'
+import flavorLaimoonLimeImg from '../assets/flavor-laimoon-lime.webp'
 import flavorOrangeImg from '../assets/flavor-orange.webp'
 import flavorBlueberryImg from '../assets/flavor-blueberry.webp'
 import flavorCoffeeColaImg from '../assets/flavor-coffee-cola.webp'
@@ -26,7 +27,7 @@ export const WHATSAPP_MESSAGES = {
   general:
     "Hello ElanX Beverages! ✨\n\nI’d love to learn more about your sparkling drink range and how to order or stock ElanX. Looking forward to connecting with you!",
   products:
-    'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Lemon, Blueberry & Coffee Cola — and would love to know more about your products, pricing, and ordering options.\n\nCould you please share your catalogue and availability? Thank you!',
+    'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Laimoon & Lime, Blueberry & Coffee Cola — and would love to know more about your products, pricing, and ordering options.\n\nCould you please share your catalogue and availability? Thank you!',
   contact:
     'Hello ElanX Beverages Team! ✨\n\nI’m reaching out from your website regarding retail, hospitality, or distribution enquiries for ElanX Beverages. Could you please share your pricing and ordering details? Thank you!',
 } as const
@@ -79,7 +80,8 @@ export const MEDIA = {
   productsLineup: productsLineupImg,
   bentoGardenLineup: bentoGardenLineupImg,
   bentoTableTrio: bentoTableTrioImg,
-  bentoGoldenStack: bentoGoldenStackImg,
+  bentoLaimoonHand: bentoLaimoonHandImg,
+  bentoCitrusFlatlay: bentoCitrusFlatlayImg,
   bentoFlatlay: bentoFlatlayImg,
 }
 
@@ -102,16 +104,16 @@ export const FLAVORS: Flavor[] = [
     accent: '#eedcfc',
   },
   {
-    id: 'lemon',
+    id: 'laimoon-lime',
     code: '02',
-    name: 'Lemon',
+    name: 'Laimoon & Lime',
     tagline: 'Crisp citrus zest. Cool sparkle. Zero dull sips.',
     description:
-      'A bright, zesty lemon refresher built for sunny afternoons, quick resets, and sharp palate-cleansing sparkle.',
+      'A bright, zesty laimoon and lime refresher built for sunny afternoons, quick resets, and sharp palate-cleansing sparkle.',
     taste: 'Crisp · Tart · Cool',
     bestFor: 'Hot-day refreshment & hospitality',
     pairing: 'Fresh mint sprig and crushed ice',
-    image: flavorLemonImg,
+    image: flavorLaimoonLimeImg,
     cardBg: '#013602',
     ctaBg: '#fff1c2',
     detailBg: '#f8da98',
@@ -175,7 +177,7 @@ export const PILL_ROW_ONE: PillTag[] = [
   { label: 'Five signature flavours', bg: '#fbd0d5', color: '#32120a' },
   { label: 'Orange citrus lift', bg: '#d9ecf8', color: '#32120a' },
   { label: 'Classic Cola depth', bg: '#f6cbd0', color: '#32120a' },
-  { label: 'Crisp Lemon sparkle', bg: '#f5a61c', color: '#32120a' },
+  { label: 'Laimoon & Lime sparkle', bg: '#f5a61c', color: '#32120a' },
   { label: 'Blueberry lush', bg: '#e9d8fb', color: '#32120a' },
   { label: 'Coffee Cola fusion', bg: '#ffe2c4', color: '#32120a' },
   { label: 'Retail & wholesale', bg: '#fce4b8', color: '#32120a' },
@@ -212,7 +214,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      '“Lemon and Orange have that bright, crisp finish you actually want to finish every drop of — zero heavy syrup feel, pure refreshment.”',
+      '“Laimoon & Lime and Orange have that bright, crisp finish you actually want to finish every drop of — zero heavy syrup feel, pure refreshment.”',
     author: 'Rohan Sharma',
     role: 'Hospitality Partner',
     bg: '#d9ecf8',

@@ -306,7 +306,7 @@ function HomePage({
             <div className="hero-mobile-pack">
               <img
                 src={MEDIA.heroMobileCartons}
-                alt="Chilled ElanX Lemon, Cola, and Orange cans"
+                alt="Chilled ElanX citrus, Cola, and Orange cans"
               />
             </div>
           </div>
@@ -349,7 +349,7 @@ function HomePage({
               <article className="bento-tile bento-tile--tall-right bento-tile--photo">
                 <img
                   src={MEDIA.productsLineup}
-                  alt="Five hands holding ElanX Blueberry, Coffee, Cola, Lemon, and Orange cans against blue clouds and sky"
+                  alt="Five hands holding ElanX Blueberry, Coffee, Cola, Laimoon & Lime, and Orange cans against blue clouds and sky"
                   style={{ objectPosition: 'center' }}
                   loading="lazy"
                 />
@@ -357,9 +357,9 @@ function HomePage({
 
               <article className="bento-tile bento-tile--tall-left bento-tile--photo">
                 <img
-                  src={MEDIA.bentoTableTrio}
-                  alt="ElanX Cola, Lemon, and Orange cans on a sunlit café table with citrus slices and ice"
-                  style={{ objectPosition: '50% 48%' }}
+                  src={MEDIA.bentoLaimoonHand}
+                  alt="Hand in a green sweater holding a chilled ElanX Laimoon & Lime can"
+                  style={{ objectPosition: '50% 42%' }}
                   loading="lazy"
                 />
               </article>
@@ -367,7 +367,7 @@ function HomePage({
               <article className="bento-tile bento-tile--photo">
                 <img
                   src={MEDIA.bentoGardenLineup}
-                  alt="ElanX Lemon, Cola, Coffee Cola, and Blueberry cans chilled with fruit, coffee beans, and ice"
+                  alt="ElanX Laimoon & Lime, Cola, Coffee, and Blueberry cans chilled outdoors with fruit, coffee beans, and ice"
                   style={{ objectPosition: '50% 55%' }}
                   loading="lazy"
                 />
@@ -382,9 +382,9 @@ function HomePage({
 
               <article className="bento-tile bento-tile--photo">
                 <img
-                  src={MEDIA.bentoGoldenStack}
-                  alt="Stacked ElanX Lemon, Coffee Cola, Cola, and Blueberry cans in warm golden light"
-                  style={{ objectPosition: '50% 48%' }}
+                  src={MEDIA.bentoCitrusFlatlay}
+                  alt="Chilled ElanX Laimoon & Lime, Orange, and Blueberry cans on a misted mint surface with fresh citrus, berries, and ice"
+                  style={{ objectPosition: '50% 50%' }}
                   loading="lazy"
                 />
               </article>
@@ -517,7 +517,7 @@ function ProductsPage({
             <div className="subhero__card subhero__card--lineup">
               <img
                 src={MEDIA.bentoTableTrio}
-                alt="ElanX Cola, Lemon, and Orange cans on a sunlit café table with citrus slices and ice"
+                alt="ElanX Cola, Laimoon & Lime, and Orange cans on a sunlit café table with citrus slices and ice"
               />
               <span className="subhero__tag">ELANX · 05 FLAVOURS</span>
             </div>
@@ -637,7 +637,7 @@ function AboutPage({
             <div className="subhero__card subhero__card--story">
               <img
                 src={MEDIA.productsLineup}
-                alt="Five hands holding ElanX Blueberry, Coffee, Cola, Lemon, and Orange cans against blue sky"
+                alt="Five hands holding ElanX Blueberry, Coffee, Cola, Laimoon & Lime, and Orange cans against blue sky"
               />
               <span className="subhero__tag">ELANX BEVERAGES</span>
             </div>
@@ -880,7 +880,7 @@ function Footer({
                 will thank you for.
               </h2>
               <p>
-                Founded by Dr. Suhana Shabnam · Refresh your energy across Orange, Cola, Lemon,
+                Founded by Dr. Suhana Shabnam · Refresh your energy across Orange, Cola, Laimoon &amp; Lime,
                 Blueberry &amp; Coffee Cola.
               </p>
             </div>
@@ -1039,7 +1039,7 @@ function StoryReelModal({
           </h2>
           <p>
             Created by Dr. Suhana Shabnam, ElanX Beverages crafts vibrant soft drinks built for
-            everyday enjoyment, café culture, and retail shelves — Orange, Cola, Lemon, Blueberry,
+            everyday enjoyment, café culture, and retail shelves — Orange, Cola, Laimoon &amp; Lime, Blueberry,
             and Coffee Cola.
           </p>
           <div className="story-modal__actions">
