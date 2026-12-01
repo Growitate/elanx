@@ -7,7 +7,6 @@ import iconGmailImg from '../assets/icon-gmail.png'
 import iconInstagramImg from '../assets/icon-instagram.png'
 import iconWhatsappImg from '../assets/icon-whatsapp.png'
 import bentoGardenLineupImg from '../assets/bento-garden-lineup.webp'
-import bentoTableTrioImg from '../assets/bento-table-trio.webp'
 import bentoLaimoonHandImg from '../assets/bento-laimoon-hand.webp'
 import bentoDesertCampaignImg from '../assets/bento-desert-campaign.webp'
 import bentoCitrusFlatlayImg from '../assets/bento-citrus-flatlay.webp'
@@ -80,7 +79,6 @@ export const MEDIA = {
   heroMobileCartons: heroMobileTrioImg,
   productsLineup: productsLineupImg,
   bentoGardenLineup: bentoGardenLineupImg,
-  bentoTableTrio: bentoTableTrioImg,
   bentoLaimoonHand: bentoLaimoonHandImg,
   bentoDesertCampaign: bentoDesertCampaignImg,
   bentoCitrusFlatlay: bentoCitrusFlatlayImg,
