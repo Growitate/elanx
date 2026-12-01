@@ -304,7 +304,7 @@ function HomePage({
             <div className="hero-mobile-pack">
               <img
                 src={MEDIA.heroMobileCartons}
-                alt="Chilled ElanX citrus, Cola, and Orange cans"
+                alt="Chilled ElanX Laimoon & Lime, Cola, and Orange cans"
               />
             </div>
           </div>

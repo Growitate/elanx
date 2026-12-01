@@ -350,8 +350,8 @@ img {
 
 .hero-media {
   height: 100%;
-  width: min(100%, max(980px, calc((100vh - 98px) * 1.8265)));
-  width: min(100%, max(980px, calc((100svh - 98px) * 1.8265)));
+  width: min(100%, max(980px, calc((100vh - 98px) * 1.7768)));
+  width: min(100%, max(980px, calc((100svh - 98px) * 1.7768)));
   object-fit: cover;
   object-position: right bottom;
   transform: translateX(clamp(56px, 7.5vw, 134px));
@@ -359,13 +359,13 @@ img {
       transparent 0%,
       rgba(0, 0, 0, 0.72) 16%,
       #000 30%,
-      #000 91%,
+      #000 95.5%,
       transparent 100%);
   mask-image: linear-gradient(90deg,
       transparent 0%,
       rgba(0, 0, 0, 0.72) 16%,
       #000 30%,
-      #000 91%,
+      #000 95.5%,
       transparent 100%);
 }
 
@@ -1796,8 +1796,8 @@ img {
   }
 
   .hero-media {
-    width: min(100%, max(880px, calc((100vh - 98px) * 1.8265)));
-    width: min(100%, max(880px, calc((100svh - 98px) * 1.8265)));
+    width: min(100%, max(880px, calc((100vh - 98px) * 1.7768)));
+    width: min(100%, max(880px, calc((100svh - 98px) * 1.7768)));
     transform: translateX(clamp(48px, 7.5vw, 88px));
   }
 
