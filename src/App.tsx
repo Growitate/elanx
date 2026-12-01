@@ -6,7 +6,6 @@ import {
   ChevronDown,
   Mail,
   Menu,
-  MessageCircle,
   Phone,
   Send,
   Sparkles,
@@ -35,7 +34,6 @@ import {
   FloatingBerriesProp,
   FloatingCaramelBeansProp,
   FloatingOrangeProp,
-  InstagramIcon,
   PlayStoryBadge,
   WaveDivider,
 } from './components/Graphics'
@@ -111,7 +109,7 @@ function HeroTopBar({
             aria-label="ElanX Beverages on Instagram"
             title="Instagram — ElanX Beverages"
           >
-            <InstagramIcon size={16} strokeWidth={2.2} />
+            <img src={MEDIA.instagramLogo} alt="" decoding="async" />
           </a>
           <a
             href="mailto:elanx.beverages@gmail.com"
@@ -119,7 +117,7 @@ function HeroTopBar({
             aria-label="Email ElanX Beverages"
             title="elanx.beverages@gmail.com"
           >
-            <Mail size={16} strokeWidth={2.2} />
+            <img src={MEDIA.gmailLogo} alt="" decoding="async" />
           </a>
           <a
             href={whatsappHref(WHATSAPP_MESSAGES.general)}
@@ -129,7 +127,7 @@ function HeroTopBar({
             aria-label="WhatsApp ElanX Beverages"
             title={`WhatsApp ${WHATSAPP_NUMBER}`}
           >
-            <MessageCircle size={16} strokeWidth={2.2} />
+            <img src={MEDIA.whatsappLogo} alt="" decoding="async" />
           </a>
         </div>
 
@@ -740,8 +738,8 @@ function AboutPage({
 
             <div className="contact-links">
               <a href="mailto:elanx.beverages@gmail.com">
-                <span className="contact-links__icon">
-                  <Mail size={16} />
+                <span className="contact-links__icon contact-links__icon--logo">
+                  <img src={MEDIA.gmailLogo} alt="" decoding="async" />
                 </span>
                 <div>
                   <small>EMAIL</small>
@@ -762,8 +760,8 @@ function AboutPage({
                 target="_blank"
                 rel="noreferrer"
               >
-                <span className="contact-links__icon">
-                  <MessageCircle size={16} />
+                <span className="contact-links__icon contact-links__icon--logo">
+                  <img src={MEDIA.whatsappLogo} alt="" decoding="async" />
                 </span>
                 <div>
                   <small>WHATSAPP CHAT</small>
@@ -775,8 +773,8 @@ function AboutPage({
                 target="_blank"
                 rel="noreferrer"
               >
-                <span className="contact-links__icon">
-                  <InstagramIcon size={16} />
+                <span className="contact-links__icon contact-links__icon--logo">
+                  <img src={MEDIA.instagramLogo} alt="" decoding="async" />
                 </span>
                 <div>
                   <small>INSTAGRAM</small>
