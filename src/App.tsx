@@ -355,9 +355,9 @@ function HomePage({
 
               <article className="bento-tile bento-tile--tall-left bento-tile--photo">
                 <img
-                  src={MEDIA.bentoLaimoonHand}
-                  alt="Hand in a green sweater holding a chilled ElanX Laimoon & Lime can"
-                  style={{ objectPosition: '50% 42%' }}
+                  src={MEDIA.bentoTableTrio}
+                  alt="ElanX Cola, Laimoon & Lime, and Orange cans on a sunlit café table with citrus slices and ice"
+                  style={{ objectPosition: '50% 48%' }}
                   loading="lazy"
                 />
               </article>
@@ -514,8 +514,8 @@ function ProductsPage({
           <div className="subhero__preview">
             <div className="subhero__card subhero__card--lineup">
               <img
-                src={MEDIA.bentoLaimoonHand}
-                alt="Hand in a green sweater holding a chilled ElanX Laimoon & Lime can"
+                src={MEDIA.bentoTableTrio}
+                alt="ElanX Cola, Laimoon & Lime, and Orange cans on a sunlit café table with citrus slices and ice"
               />
               <span className="subhero__tag">ELANX · 05 FLAVOURS</span>
             </div>

@@ -1006,13 +1006,13 @@ img {
 }
 
 .subhero__card--lineup {
-  width: min(320px, 100%);
-  aspect-ratio: 3 / 4;
-  background: #013602;
+  width: min(420px, 100%);
+  aspect-ratio: 4 / 3;
+  background: #d6d0c8;
 }
 
 .subhero__card--lineup img {
-  object-position: 50% 42%;
+  object-position: 50% 48%;
 }
 
 .subhero__tag {
