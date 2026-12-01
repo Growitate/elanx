@@ -355,9 +355,9 @@ function HomePage({
 
               <article className="bento-tile bento-tile--tall-left bento-tile--photo">
                 <img
-                  src={MEDIA.bentoDesertCampaign}
-                  alt="Good Energy, Great Flavours — friends enjoying ElanX Cola, Coffee, Laimoon & Lime, Orange, and Blueberry cans in a desert setting"
-                  style={{ objectPosition: '50% 50%' }}
+                  src={MEDIA.bentoLaimoonHand}
+                  alt="Hand in a green sweater holding a chilled ElanX Laimoon & Lime can"
+                  style={{ objectPosition: '50% 42%' }}
                   loading="lazy"
                 />
               </article>
@@ -634,8 +634,8 @@ function AboutPage({
           <div className="subhero__preview">
             <div className="subhero__card subhero__card--story">
               <img
-                src={MEDIA.productsLineup}
-                alt="Five hands holding ElanX Blueberry, Coffee, Cola, Laimoon & Lime, and Orange cans against blue sky"
+                src={MEDIA.bentoDesertCampaign}
+                alt="Good Energy, Great Flavours — friends enjoying ElanX Cola, Coffee, Laimoon & Lime, Orange, and Blueberry cans in a desert setting"
               />
               <span className="subhero__tag">ELANX BEVERAGES</span>
             </div>
