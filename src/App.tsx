@@ -381,7 +381,7 @@ function HomePage({
               <article className="bento-tile bento-tile--photo">
                 <img
                   src={MEDIA.bentoCitrusFlatlay}
-                  alt="Chilled ElanX Laimoon & Lime, Orange, and Blueberry cans on a misted mint surface with fresh citrus, berries, and ice"
+                  alt="Chilled ElanX Blueberry, Coffee, Cola, Orange, and citrus cans on a misted mint surface with fresh citrus, berries, coffee beans, and ice"
                   style={{ objectPosition: '50% 50%' }}
                   loading="lazy"
                 />
