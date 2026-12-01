@@ -615,7 +615,7 @@ img {
 .bento-mosaic {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 186px;
+  grid-auto-rows: 200px;
   gap: 12px;
 }
 
@@ -1958,7 +1958,7 @@ img {
   .bento-tile--tall-left {
     grid-column: auto;
     grid-row: auto;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 0.72;
   }
 
   .bento-tile--photo {

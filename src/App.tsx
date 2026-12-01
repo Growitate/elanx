@@ -355,9 +355,9 @@ function HomePage({
 
               <article className="bento-tile bento-tile--tall-left bento-tile--photo">
                 <img
-                  src={MEDIA.bentoLaimoonHand}
-                  alt="Hand in a green sweater holding a chilled ElanX Laimoon & Lime can"
-                  style={{ objectPosition: '50% 42%' }}
+                  src={MEDIA.bentoDesertCampaign}
+                  alt="Good Energy, Great Flavours — friends enjoying ElanX Cola, Coffee, Laimoon & Lime, Orange, and Blueberry cans in a desert setting"
+                  style={{ objectPosition: '50% 50%' }}
                   loading="lazy"
                 />
               </article>
