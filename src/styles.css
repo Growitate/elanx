@@ -774,7 +774,7 @@ img {
   position: relative;
   z-index: 2;
   flex-shrink: 0;
-  padding: 14px 16px 24px;
+  padding: 14px 12px 24px;
   background: linear-gradient(180deg,
       rgba(10, 8, 12, 0.56) 0%,
       rgba(10, 8, 12, 0.24) 68%,
@@ -800,7 +800,7 @@ img {
   color: rgba(255, 248, 240, 0.92);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
   margin: 3px auto 0;
-  max-width: 230px;
+  max-width: 256px;
 }
 
 .flavor-card__cta {
