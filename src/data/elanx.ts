@@ -199,7 +199,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
       '“Finally a soft drink range with real personality? Clean packaging, bold citrus and cola notes — our café guests pick ElanX straight off the counter.”',
-    author: 'Arjun Mehta',
+    author: 'Tariq Al Harthy',
     role: 'Café & Bistro Owner',
     bg: '#f7dce5',
     color: '#3d170e',
@@ -207,7 +207,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
       '“We stocked all five ElanX flavours for our supermarket shelves and family weekend events. Coffee Cola and Blueberry moved faster than any classic soda.”',
-    author: 'Meera Krishnan',
+    author: 'Noura Al Habsi',
     role: 'Retail & Supermarket Buyer',
     bg: '#f5a61c',
     color: '#3d170e',
@@ -215,7 +215,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
       '“Laimoon & Lime and Orange have that bright, crisp finish you actually want to finish every drop of — zero heavy syrup feel, pure refreshment.”',
-    author: 'Rohan Sharma',
+    author: 'Omar Al Busaidi',
     role: 'Hospitality Partner',
     bg: '#d9ecf8',
     color: '#3d170e',
