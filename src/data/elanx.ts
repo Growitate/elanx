@@ -8,6 +8,7 @@ import iconInstagramImg from '../assets/icon-instagram.png'
 import iconWhatsappImg from '../assets/icon-whatsapp.png'
 import bentoGardenLineupImg from '../assets/bento-garden-lineup.webp'
 import bentoTableTrioImg from '../assets/bento-table-trio.webp'
+import productsGoldenStackImg from '../assets/products-golden-stack.webp'
 import bentoDesertCampaignImg from '../assets/bento-desert-campaign.webp'
 import bentoCitrusFlatlayImg from '../assets/bento-citrus-flatlay.webp'
 import bentoFlatlayImg from '../assets/bento-flatlay-ingredients.webp'
@@ -80,6 +81,7 @@ export const MEDIA = {
   productsLineup: productsLineupImg,
   bentoGardenLineup: bentoGardenLineupImg,
   bentoTableTrio: bentoTableTrioImg,
+  productsGoldenStack: productsGoldenStackImg,
   bentoDesertCampaign: bentoDesertCampaignImg,
   bentoCitrusFlatlay: bentoCitrusFlatlayImg,
   bentoFlatlay: bentoFlatlayImg,

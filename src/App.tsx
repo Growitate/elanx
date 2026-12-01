@@ -514,8 +514,8 @@ function ProductsPage({
           <div className="subhero__preview">
             <div className="subhero__card subhero__card--lineup">
               <img
-                src={MEDIA.bentoTableTrio}
-                alt="ElanX Cola, Laimoon & Lime, and Orange cans on a sunlit café table with citrus slices and ice"
+                src={MEDIA.productsGoldenStack}
+                alt="Stacked ElanX citrus, Coffee, Cola, and Blueberry cans in warm golden light with fresh fruit, coffee beans, and ice"
               />
               <span className="subhero__tag">ELANX · 05 FLAVOURS</span>
             </div>
