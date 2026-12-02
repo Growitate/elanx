@@ -605,7 +605,7 @@ function AboutPage({
 
         <div className="container subhero__grid">
           <div className="subhero__copy">
-            <span className="pill-eyebrow pill-eyebrow--hero">OUR STORY • FOUNDED BY DR. SUHANA SHABNAM</span>
+            <span className="pill-eyebrow pill-eyebrow--hero">OUR STORY</span>
             <h1>
               Good energy
               <br />
@@ -659,7 +659,7 @@ function AboutPage({
                 <span className="brand-lockup__meta">
                   ElanX Beverages
                   <br />
-                  Founded by Dr. Suhana Shabnam
+                  Taste the difference
                 </span>
               </div>
             </div>
@@ -669,9 +669,9 @@ function AboutPage({
                 brings people to the same table, and makes a familiar moment feel fresh.
               </p>
               <p>
-                Led by founder Dr. Suhana Shabnam, ElanX Beverages brings classic crowd favourites
-                alongside distinctive twists like Coffee Cola and Blueberry in clean, vibrant
-                cartons made to shine in hand and on shelf.
+                ElanX Beverages brings classic crowd favourites alongside distinctive twists like
+                Coffee Cola and Blueberry in clean, vibrant cartons made to shine in hand and on
+                shelf.
               </p>
             </div>
           </div>
@@ -1036,9 +1036,8 @@ function StoryReelModal({
             <span>One unmistakable lift.</span>
           </h2>
           <p>
-            Created by Dr. Suhana Shabnam, ElanX Beverages crafts vibrant soft drinks built for
-            everyday enjoyment, café culture, and retail shelves — Orange, Cola, Laimoon &amp; Lime, Blueberry,
-            and Coffee Cola.
+            ElanX Beverages crafts vibrant soft drinks built for everyday enjoyment, café culture,
+            and retail shelves — Orange, Cola, Laimoon &amp; Lime, Blueberry, and Coffee Cola.
           </p>
           <div className="story-modal__actions">
             <button type="button" className="pill-btn pill-btn--cocoa" onClick={onExplore}>
