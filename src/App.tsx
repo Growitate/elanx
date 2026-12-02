@@ -1022,7 +1022,7 @@ function StoryReelModal({
         <div className="story-modal__media">
           <img
             src={MEDIA.bentoFlatlay}
-            alt="ElanX Orange, Coffee, and Blueberry cans surrounded by fresh fruit and coffee beans"
+            alt="Chilled ElanX Laimoon & Lime, Orange, and Blueberry cans on a misted mint surface with fresh citrus, blueberries, and ice"
           />
         </div>
 
