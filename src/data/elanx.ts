@@ -25,13 +25,13 @@ export type LegalKey = 'privacy' | 'terms' | 'disclaimer'
 export const WHATSAPP_NUMBER = '+968 90978626'
 export const WHATSAPP_TEL = '+96890978626'
 
+const WHATSAPP_INQUIRY_MESSAGE =
+  'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Laimoon & Lime, Blueberry & Coffee — and would love to know more about your products, pricing, and ordering options.\n\nCould you please share your catalogue and availability? Thank you!'
+
 export const WHATSAPP_MESSAGES = {
-  general:
-    "Hello ElanX Beverages! ✨\n\nI’d love to learn more about your sparkling drink range and how to order or stock ElanX. Looking forward to connecting with you!",
-  products:
-    'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Laimoon & Lime, Blueberry & Coffee — and would love to know more about your products, pricing, and ordering options.\n\nCould you please share your catalogue and availability? Thank you!',
-  contact:
-    'Hello ElanX Beverages Team! ✨\n\nI’m reaching out from your website regarding retail, hospitality, or distribution enquiries for ElanX Beverages. Could you please share your pricing and ordering details? Thank you!',
+  general: WHATSAPP_INQUIRY_MESSAGE,
+  products: WHATSAPP_INQUIRY_MESSAGE,
+  contact: WHATSAPP_INQUIRY_MESSAGE,
 } as const
 
 /** Builds a pre-filled WhatsApp click-to-chat URL for the official ElanX number. */
