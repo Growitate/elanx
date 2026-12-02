@@ -10,6 +10,7 @@ import bentoGardenLineupImg from '../assets/bento-garden-lineup.webp'
 import bentoTableTrioImg from '../assets/bento-table-trio.webp'
 import productsGoldenStackImg from '../assets/products-golden-stack.webp'
 import bentoDesertCampaignImg from '../assets/bento-desert-campaign.webp'
+import aboutGrowingMapImg from '../assets/about-growing-map.webp'
 import bentoCitrusFlatlayImg from '../assets/bento-citrus-flatlay.webp'
 import bentoFlatlayImg from '../assets/bento-flatlay-ingredients.webp'
 import flavorColaImg from '../assets/flavor-cola.webp'
@@ -83,6 +84,7 @@ export const MEDIA = {
   bentoTableTrio: bentoTableTrioImg,
   productsGoldenStack: productsGoldenStackImg,
   bentoDesertCampaign: bentoDesertCampaignImg,
+  growingMap: aboutGrowingMapImg,
   bentoCitrusFlatlay: bentoCitrusFlatlayImg,
   bentoFlatlay: bentoFlatlayImg,
 }

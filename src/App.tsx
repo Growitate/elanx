@@ -721,6 +721,29 @@ function AboutPage({
         </div>
       </section>
 
+      <section className="growing-section" id="growing">
+        <div className="container">
+          <div className="section-header">
+            <span className="pill-eyebrow">GLOBAL REACH</span>
+            <h2>
+              <strong>We are Growing</strong>
+            </h2>
+            <p className="growing-subtitle">
+              Rooted in Oman and expanding across regional and international retail, hospitality,
+              and distribution networks.
+            </p>
+          </div>
+
+          <div className="growing-map-card">
+            <img
+              src={MEDIA.growingMap}
+              alt="Global distribution network map highlighting Oman as ElanX Beverages home market"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
       <WaveDivider topColor="#fcf5ec" bottomColor="#fde4d8" />
 
       <section className="contact-section" id="contact">
