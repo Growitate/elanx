@@ -670,7 +670,7 @@ function AboutPage({
               </p>
               <p>
                 ElanX Beverages brings classic crowd favourites alongside distinctive twists like
-                Coffee Cola and Blueberry in clean, vibrant cartons made to shine in hand and on
+                Coffee and Blueberry in clean, vibrant cartons made to shine in hand and on
                 shelf.
               </p>
             </div>
@@ -902,7 +902,7 @@ function Footer({
               </h2>
               <p>
                 Founded by Dr. Suhana Shabnam · Refresh your energy across Orange, Cola, Laimoon &amp; Lime,
-                Blueberry &amp; Coffee Cola.
+                Blueberry &amp; Coffee.
               </p>
             </div>
 
@@ -1060,7 +1060,7 @@ function StoryReelModal({
           </h2>
           <p>
             ElanX Beverages crafts vibrant soft drinks built for everyday enjoyment, café culture,
-            and retail shelves — Orange, Cola, Laimoon &amp; Lime, Blueberry, and Coffee Cola.
+            and retail shelves — Orange, Cola, Laimoon &amp; Lime, Blueberry, and Coffee.
           </p>
           <div className="story-modal__actions">
             <button type="button" className="pill-btn pill-btn--cocoa" onClick={onExplore}>

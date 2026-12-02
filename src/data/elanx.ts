@@ -29,7 +29,7 @@ export const WHATSAPP_MESSAGES = {
   general:
     "Hello ElanX Beverages! ✨\n\nI’d love to learn more about your sparkling drink range and how to order or stock ElanX. Looking forward to connecting with you!",
   products:
-    'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Laimoon & Lime, Blueberry & Coffee Cola — and would love to know more about your products, pricing, and ordering options.\n\nCould you please share your catalogue and availability? Thank you!',
+    'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Laimoon & Lime, Blueberry & Coffee — and would love to know more about your products, pricing, and ordering options.\n\nCould you please share your catalogue and availability? Thank you!',
   contact:
     'Hello ElanX Beverages Team! ✨\n\nI’m reaching out from your website regarding retail, hospitality, or distribution enquiries for ElanX Beverages. Could you please share your pricing and ordering details? Thank you!',
 } as const
@@ -159,9 +159,9 @@ export const FLAVORS: Flavor[] = [
     accent: '#d9effb',
   },
   {
-    id: 'coffee-cola',
+    id: 'coffee',
     code: '05',
-    name: 'Coffee Cola',
+    name: 'Coffee',
     tagline: 'Roasted coffee warmth. Crisp cola fizz. Bold fusion.',
     description:
       'An inventive pairing of roasted coffee richness and classic sparkling cola crafted for late-day momentum and modern menus.',
@@ -183,7 +183,7 @@ export const PILL_ROW_ONE: PillTag[] = [
   { label: 'Classic Cola depth', bg: '#f6cbd0', color: '#32120a' },
   { label: 'Laimoon & Lime sparkle', bg: '#f5a61c', color: '#32120a' },
   { label: 'Blueberry lush', bg: '#e9d8fb', color: '#32120a' },
-  { label: 'Coffee Cola fusion', bg: '#ffe2c4', color: '#32120a' },
+  { label: 'Coffee fusion', bg: '#ffe2c4', color: '#32120a' },
   { label: 'Retail & wholesale', bg: '#fce4b8', color: '#32120a' },
   { label: 'Refresh your energy', bg: '#f2dfd0', color: '#32120a' },
 ]
@@ -210,7 +210,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      '“We stocked all five ElanX flavours for our supermarket shelves and family weekend events. Coffee Cola and Blueberry moved faster than any classic soda.”',
+      '“We stocked all five ElanX flavours for our supermarket shelves and family weekend events. Coffee and Blueberry moved faster than any classic soda.”',
     author: 'Muhammad Abdullah',
     role: 'Retail & Supermarket Buyer',
     bg: '#f5a61c',
@@ -233,7 +233,7 @@ export const AUDIENCES = [
   },
   {
     title: 'Restaurants & cafés',
-    detail: 'Distinctive shelf-ready cartons and bold fusions like Coffee Cola that elevate beverage menus.',
+    detail: 'Distinctive shelf-ready cartons and bold fusions like Coffee that elevate beverage menus.',
   },
   {
     title: 'Supermarkets & retailers',
