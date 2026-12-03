@@ -26,7 +26,7 @@ export const WHATSAPP_NUMBER = '+968 90978626'
 export const WHATSAPP_TEL = '+96890978626'
 
 const WHATSAPP_INQUIRY_MESSAGE =
-  'Hello ElanX Beverages! ✨\n\nI’d love to learn more about your sparkling drink range and how to order or stock ElanX. Looking forward to connecting with you!'
+  'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Laimoon & Lime, Blueberry & Coffee Cola — and would love to know more about your products, pricing, and ordering options.\n\nLooking forward to connecting with you!'
 
 export const WHATSAPP_MESSAGES = {
   general: WHATSAPP_INQUIRY_MESSAGE,
