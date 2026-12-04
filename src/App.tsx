@@ -214,7 +214,11 @@ function HeroTopBar({
                 rel={app.external ? 'noreferrer' : undefined}
                 onClick={(event) => {
                   if (app.id === 'gmail') handleEmailAnchorClick(event, app.external)
-                  setMenuOpen(false)
+                  if (!app.external) {
+                    window.setTimeout(() => setMenuOpen(false), 120)
+                  } else {
+                    setMenuOpen(false)
+                  }
                 }}
               >
                 <img src={app.icon} alt={app.alt} decoding="async" />

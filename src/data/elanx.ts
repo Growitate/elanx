@@ -57,11 +57,20 @@ export const gmailWebHref = (
   return `https://mail.google.com/mail/?${parts.join('&')}`
 }
 
-/** Detects mobile/tablet browsers where mail.google.com redirects to the inbox UI instead of Compose. */
-export const isMobileDevice = (): boolean =>
-  typeof navigator !== 'undefined' &&
-  (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+/**
+ * Detects mobile/tablet browsers, including mobile "Desktop site" mode where browsers
+ * spoof a Linux desktop User-Agent while keeping a coarse touch pointer.
+ */
+export const isMobileDevice = (): boolean => {
+  if (typeof navigator === 'undefined') return false
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return true
+  if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return true
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    if (window.matchMedia('(pointer: coarse)').matches) return true
+    if (window.matchMedia('(hover: none)').matches && navigator.maxTouchPoints > 0) return true
+  }
+  return false
+}
 
 /**
  * Picks the compose target best suited to the current device:
