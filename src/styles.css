@@ -1449,10 +1449,6 @@ img {
   resize: vertical;
 }
 
-.enquiry-success__actions .pill-btn--cream {
-  border-color: var(--line);
-}
-
 .select-field select {
   -webkit-appearance: none;
   appearance: none;
@@ -1465,43 +1461,6 @@ img {
   bottom: 12px;
   color: var(--cocoa);
   pointer-events: none;
-}
-
-.enquiry-success {
-  min-height: 330px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.enquiry-success__badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--coral-soft);
-  color: var(--cocoa-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
-}
-
-.enquiry-success h3 {
-  margin: 4px 0 8px;
-}
-
-.enquiry-success p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--muted);
-  margin: 0 0 20px;
-}
-
-.enquiry-success__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
 }
 
 /* Midnight Navy Brand Footer */

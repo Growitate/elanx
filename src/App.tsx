@@ -2,9 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
   ChevronDown,
-  Mail,
   Menu,
   Phone,
   Send,
@@ -16,7 +14,6 @@ import {
 import {
   AUDIENCES,
   EMAIL_INQUIRY_BODY,
-  EMAIL_INQUIRY_SUBJECT,
   ENQUIRY_INTERESTS,
   FLAVORS,
   LEGAL_CONTENT,
@@ -28,7 +25,6 @@ import {
   WHATSAPP_MESSAGES,
   WHATSAPP_NUMBER,
   WHATSAPP_TEL,
-  emailHref,
   gmailWebHref,
   whatsappHref,
   type Flavor,
@@ -587,12 +583,6 @@ function AboutPage({
 }: {
   onNavigate: (page: Page, flavorId?: string) => void
 }) {
-  const [sent, setSent] = useState(false)
-  const [enquiryLinks, setEnquiryLinks] = useState(() => ({
-    mailto: emailHref(),
-    gmail: gmailWebHref(EMAIL_INQUIRY_SUBJECT, EMAIL_INQUIRY_BODY),
-  }))
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -604,11 +594,13 @@ function AboutPage({
     const message = String(form.get('message') ?? '').trim()
     const subject = `ElanX Beverages Enquiry (${interestLabel}) — ${name}`
     const body = `Name: ${name}\nEmail: ${email}\nInterest: ${interestLabel}\n\n${message}`
-    const nextMailto = emailHref(subject, body)
     const nextGmail = gmailWebHref(subject, body)
-    setEnquiryLinks({ mailto: nextMailto, gmail: nextGmail })
-    setSent(true)
-    window.location.assign(nextMailto)
+    const popup = window.open(nextGmail, '_blank')
+    if (popup) {
+      popup.opener = null
+    } else {
+      window.location.assign(nextGmail)
+    }
   }
 
   return (
@@ -825,79 +817,43 @@ function AboutPage({
           </div>
 
           <div className="enquiry-panel">
-            {sent ? (
-              <div className="enquiry-success">
-                <span className="enquiry-success__badge">
-                  <Check size={20} />
-                </span>
-                <span className="pill-eyebrow">DRAFT READY</span>
-                <h3>Let’s keep it moving.</h3>
-                <p>
-                  Your email draft addressed to <strong>{OFFICIAL_EMAIL}</strong> should open
-                  automatically. You can also launch it directly below:
-                </p>
-                <div className="enquiry-success__actions">
-                  <a className="pill-btn pill-btn--cocoa" href={enquiryLinks.mailto}>
-                    <span>Open in Email App</span>
-                    <Mail size={15} />
-                  </a>
-                  <a
-                    className="pill-btn pill-btn--cream"
-                    href={enquiryLinks.gmail}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span>Open in Gmail</span>
-                    <ArrowUpRight size={15} />
-                  </a>
-                  <button
-                    type="button"
-                    className="pill-btn pill-btn--soft"
-                    onClick={() => setSent(false)}
-                  >
-                    Write another note
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit}>
-                <span className="pill-eyebrow">SEND A NOTE</span>
-                <h3>Let’s talk flavour.</h3>
-                <label>
-                  Your name
-                  <input required name="name" placeholder="Your name" />
-                </label>
-                <label>
-                  Your email
-                  <input required name="email" type="email" placeholder="you@company.com" />
-                </label>
-                <label className="select-field">
-                  I’m interested in
-                  <select name="interest" defaultValue={ENQUIRY_INTERESTS[0].value}>
-                    {ENQUIRY_INTERESTS.map((item) => (
-                      <option key={item.value} value={item.value}>
-                        {item.label}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown size={15} />
-                </label>
-                <label>
-                  Your message
-                  <textarea
-                    required
-                    name="message"
-                    rows={6}
-                    defaultValue={EMAIL_INQUIRY_BODY}
-                    placeholder="Tell us about your order, outlet, or question..."
-                  />
-                </label>
-                <button className="pill-btn pill-btn--cocoa pill-btn--full" type="submit">
-                  <span>Send enquiry</span>
-                  <Send size={14} />
-                </button>
-              </form>
-            )}
+            <form onSubmit={handleSubmit}>
+              <span className="pill-eyebrow">SEND A NOTE</span>
+              <h3>Let’s talk flavour.</h3>
+              <label>
+                Your name
+                <input required name="name" placeholder="Your name" />
+              </label>
+              <label>
+                Your email
+                <input required name="email" type="email" placeholder="you@company.com" />
+              </label>
+              <label className="select-field">
+                I’m interested in
+                <select name="interest" defaultValue={ENQUIRY_INTERESTS[0].value}>
+                  {ENQUIRY_INTERESTS.map((item) => (
+                    <option key={item.value} value={item.value}>
+                      {item.label}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown size={15} />
+              </label>
+              <label>
+                Your message
+                <textarea
+                  required
+                  name="message"
+                  rows={6}
+                  defaultValue={EMAIL_INQUIRY_BODY}
+                  placeholder="Tell us about your order, outlet, or question..."
+                />
+              </label>
+              <button className="pill-btn pill-btn--cocoa pill-btn--full" type="submit">
+                <span>Send enquiry</span>
+                <Send size={14} />
+              </button>
+            </form>
           </div>
         </div>
       </section>
