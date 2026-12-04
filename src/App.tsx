@@ -15,15 +15,20 @@ import {
 } from 'lucide-react'
 import {
   AUDIENCES,
+  EMAIL_INQUIRY_BODY,
+  ENQUIRY_INTERESTS,
   FLAVORS,
   LEGAL_CONTENT,
   MEDIA,
+  OFFICIAL_EMAIL,
   PILL_ROW_ONE,
   PILL_ROW_TWO,
   TESTIMONIALS,
   WHATSAPP_MESSAGES,
   WHATSAPP_NUMBER,
   WHATSAPP_TEL,
+  emailHref,
+  gmailWebHref,
   whatsappHref,
   type Flavor,
   type LegalKey,
@@ -41,9 +46,9 @@ import {
 const CONNECT_APPS = [
   {
     id: 'gmail',
-    label: 'Email elanx.beverages@gmail.com',
-    title: 'Gmail · elanx.beverages@gmail.com',
-    href: 'mailto:elanx.beverages@gmail.com',
+    label: `Email ${OFFICIAL_EMAIL}`,
+    title: `Gmail · ${OFFICIAL_EMAIL}`,
+    href: emailHref(),
     icon: MEDIA.gmailLogo,
     alt: 'Gmail',
     external: false,
@@ -112,10 +117,10 @@ function HeroTopBar({
             <img src={MEDIA.instagramLogo} alt="" decoding="async" />
           </a>
           <a
-            href="mailto:elanx.beverages@gmail.com"
+            href={emailHref()}
             className="social-circle"
             aria-label="Email ElanX Beverages"
-            title="elanx.beverages@gmail.com"
+            title={OFFICIAL_EMAIL}
           >
             <img src={MEDIA.gmailLogo} alt="" decoding="async" />
           </a>
@@ -580,22 +585,27 @@ function AboutPage({
   onNavigate: (page: Page, flavorId?: string) => void
 }) {
   const [sent, setSent] = useState(false)
-  const [enquiryHref, setEnquiryHref] = useState('mailto:elanx.beverages@gmail.com')
+  const [enquiryLinks, setEnquiryLinks] = useState(() => ({
+    mailto: emailHref(),
+    gmail: gmailWebHref(),
+  }))
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    const name = String(form.get('name') ?? '')
-    const email = String(form.get('email') ?? '')
-    const interest = String(form.get('interest') ?? '')
-    const message = String(form.get('message') ?? '')
-    const body = `Name: ${name}\nEmail: ${email}\nInterest: ${interest}\n\n${message}`
-    setEnquiryHref(
-      `mailto:elanx.beverages@gmail.com?subject=${encodeURIComponent(
-        `ElanX enquiry from ${name}`
-      )}&body=${encodeURIComponent(body)}`
-    )
+    const name = String(form.get('name') ?? '').trim()
+    const email = String(form.get('email') ?? '').trim()
+    const interestValue = String(form.get('interest') ?? '')
+    const interestLabel =
+      ENQUIRY_INTERESTS.find((item) => item.value === interestValue)?.label ?? interestValue
+    const message = String(form.get('message') ?? '').trim()
+    const subject = `ElanX Beverages Enquiry (${interestLabel}) — ${name}`
+    const body = `Name: ${name}\nEmail: ${email}\nInterest: ${interestLabel}\n\n${message}`
+    const nextMailto = emailHref(subject, body)
+    const nextGmail = gmailWebHref(subject, body)
+    setEnquiryLinks({ mailto: nextMailto, gmail: nextGmail })
     setSent(true)
+    window.location.assign(nextMailto)
   }
 
   return (
@@ -760,13 +770,13 @@ function AboutPage({
             </p>
 
             <div className="contact-links">
-              <a href="mailto:elanx.beverages@gmail.com">
+              <a href={emailHref()}>
                 <span className="contact-links__icon contact-links__icon--logo">
                   <img src={MEDIA.gmailLogo} alt="" decoding="async" />
                 </span>
                 <div>
                   <small>EMAIL</small>
-                  <strong>elanx.beverages@gmail.com</strong>
+                  <strong>{OFFICIAL_EMAIL}</strong>
                 </div>
               </a>
               <a href={`tel:${WHATSAPP_TEL}`}>
@@ -816,13 +826,22 @@ function AboutPage({
                 <span className="pill-eyebrow">DRAFT READY</span>
                 <h3>Let’s keep it moving.</h3>
                 <p>
-                  Your message is prepared as an email draft addressed to{' '}
-                  <strong>elanx.beverages@gmail.com</strong>.
+                  Your email draft addressed to <strong>{OFFICIAL_EMAIL}</strong> should open
+                  automatically. You can also launch it directly below:
                 </p>
                 <div className="enquiry-success__actions">
-                  <a className="pill-btn pill-btn--cocoa" href={enquiryHref}>
-                    <span>Open email draft</span>
+                  <a className="pill-btn pill-btn--cocoa" href={enquiryLinks.mailto}>
+                    <span>Open in Email App</span>
                     <Mail size={15} />
+                  </a>
+                  <a
+                    className="pill-btn pill-btn--cream"
+                    href={enquiryLinks.gmail}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span>Open in Gmail</span>
+                    <ArrowUpRight size={15} />
                   </a>
                   <button
                     type="button"
@@ -847,11 +866,12 @@ function AboutPage({
                 </label>
                 <label className="select-field">
                   I’m interested in
-                  <select name="interest" defaultValue="retail">
-                    <option value="retail">Supermarket &amp; retail stocking</option>
-                    <option value="hospitality">Restaurants &amp; cafés</option>
-                    <option value="wholesale">Wholesale &amp; distribution</option>
-                    <option value="flavours">Retail customers &amp; flavours</option>
+                  <select name="interest" defaultValue={ENQUIRY_INTERESTS[0].value}>
+                    {ENQUIRY_INTERESTS.map((item) => (
+                      <option key={item.value} value={item.value}>
+                        {item.label}
+                      </option>
+                    ))}
                   </select>
                   <ChevronDown size={15} />
                 </label>
@@ -860,12 +880,13 @@ function AboutPage({
                   <textarea
                     required
                     name="message"
-                    rows={3}
+                    rows={6}
+                    defaultValue={EMAIL_INQUIRY_BODY}
                     placeholder="Tell us about your order, outlet, or question..."
                   />
                 </label>
                 <button className="pill-btn pill-btn--cocoa pill-btn--full" type="submit">
-                  <span>Prepare enquiry</span>
+                  <span>Send enquiry</span>
                   <Send size={14} />
                 </button>
               </form>

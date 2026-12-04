@@ -1444,6 +1444,15 @@ img {
   border-color: var(--coral-hero);
 }
 
+.enquiry-panel textarea {
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.enquiry-success__actions .pill-btn--cream {
+  border-color: var(--line);
+}
+
 .select-field select {
   -webkit-appearance: none;
   appearance: none;

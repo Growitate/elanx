@@ -22,8 +22,36 @@ import flavorCoffeeColaImg from '../assets/flavor-coffee-cola.webp'
 export type Page = 'home' | 'products' | 'about'
 export type LegalKey = 'privacy' | 'terms' | 'disclaimer'
 
+export const OFFICIAL_EMAIL = 'elanx.beverages@gmail.com'
 export const WHATSAPP_NUMBER = '+968 90978626'
 export const WHATSAPP_TEL = '+96890978626'
+
+export const EMAIL_INQUIRY_SUBJECT =
+  'ElanX Beverages — Product Catalogue, Pricing & Can Orders'
+
+export const EMAIL_INQUIRY_BODY =
+  'Hello ElanX Beverages Team,\n\nI’ve been exploring your 248 mL sparkling range (Orange, Cola, Laimoon & Lime, Blueberry, and Coffee) and would like to enquire about ordering ElanX cans.\n\nCould you please share:\n- Pricing per case / carton\n- Minimum order quantity (MOQ) and bulk options\n- Current flavour availability and delivery timelines\n\nLooking forward to connecting with you!'
+
+export const ENQUIRY_INTERESTS = [
+  { value: 'retail', label: 'Supermarket & retail stocking' },
+  { value: 'hospitality', label: 'Restaurants & cafés' },
+  { value: 'wholesale', label: 'Wholesale & bulk can orders' },
+  { value: 'flavours', label: 'Product & flavour enquiries' },
+] as const
+
+/** Builds a pre-filled mailto: draft URL addressed to the official ElanX email. */
+export const emailHref = (
+  subject: string = EMAIL_INQUIRY_SUBJECT,
+  body: string = EMAIL_INQUIRY_BODY,
+): string =>
+  `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+
+/** Builds a Gmail web compose URL addressed to the official ElanX email. */
+export const gmailWebHref = (
+  subject: string = EMAIL_INQUIRY_SUBJECT,
+  body: string = EMAIL_INQUIRY_BODY,
+): string =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(OFFICIAL_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 
 const WHATSAPP_INQUIRY_MESSAGE =
   'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Laimoon & Lime, Blueberry & Coffee Cola — and would love to know more about your products, pricing, and ordering options.\n\nLooking forward to connecting with you!'
@@ -251,7 +279,7 @@ export const LEGAL_CONTENT: Record<LegalKey, { title: string; kicker: string; pa
     kicker: 'Privacy policy',
     paragraphs: [
       'ElanX Beverages respects the information you choose to share with us. We use enquiries and contact details only to respond to your request, discuss our products, or support a potential retail or wholesale relationship.',
-      'We do not sell personal information. To update or remove information you have shared, email elanx.beverages@gmail.com.',
+      `We do not sell personal information. To update or remove information you have shared, email ${OFFICIAL_EMAIL}.`,
     ],
   },
   terms: {
@@ -267,7 +295,7 @@ export const LEGAL_CONTENT: Record<LegalKey, { title: string; kicker: string; pa
     kicker: 'Disclaimer',
     paragraphs: [
       'Product descriptions are for brand and flavour communication. Packaging, availability, and product specifications may change as ElanX grows its range and distribution network.',
-      `For current retail, wholesale, and distribution information, contact elanx.beverages@gmail.com or ${WHATSAPP_NUMBER}.`,
+      `For current retail, wholesale, and distribution information, contact ${OFFICIAL_EMAIL} or ${WHATSAPP_NUMBER}.`,
     ],
   },
 }
