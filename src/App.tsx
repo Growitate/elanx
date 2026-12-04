@@ -13,7 +13,6 @@ import {
 } from 'lucide-react'
 import {
   AUDIENCES,
-  EMAIL_INQUIRY_BODY,
   ENQUIRY_INTERESTS,
   FLAVORS,
   LEGAL_CONTENT,
@@ -844,8 +843,7 @@ function AboutPage({
                 <textarea
                   required
                   name="message"
-                  rows={6}
-                  defaultValue={EMAIL_INQUIRY_BODY}
+                  rows={4}
                   placeholder="Tell us about your order, outlet, or question..."
                 />
               </label>

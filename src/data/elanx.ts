@@ -47,7 +47,10 @@ export const emailHref = (
   `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 
 /** Builds a Gmail compose URL addressed to the official ElanX email. */
-export const gmailWebHref = (subject: string = '', body: string = ''): string => {
+export const gmailWebHref = (
+  subject: string = EMAIL_INQUIRY_SUBJECT,
+  body: string = EMAIL_INQUIRY_BODY,
+): string => {
   const parts = ['view=cm', 'fs=1', `to=${encodeURIComponent(OFFICIAL_EMAIL)}`]
   if (subject) parts.push(`su=${encodeURIComponent(subject)}`)
   if (body) parts.push(`body=${encodeURIComponent(body)}`)
