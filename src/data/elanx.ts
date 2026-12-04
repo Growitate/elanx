@@ -46,12 +46,13 @@ export const emailHref = (
 ): string =>
   `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 
-/** Builds a Gmail web compose URL addressed to the official ElanX email. */
-export const gmailWebHref = (
-  subject: string = EMAIL_INQUIRY_SUBJECT,
-  body: string = EMAIL_INQUIRY_BODY,
-): string =>
-  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(OFFICIAL_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+/** Builds a Gmail compose URL addressed to the official ElanX email. */
+export const gmailWebHref = (subject: string = '', body: string = ''): string => {
+  const parts = ['view=cm', 'fs=1', `to=${encodeURIComponent(OFFICIAL_EMAIL)}`]
+  if (subject) parts.push(`su=${encodeURIComponent(subject)}`)
+  if (body) parts.push(`body=${encodeURIComponent(body)}`)
+  return `https://mail.google.com/mail/?${parts.join('&')}`
+}
 
 const WHATSAPP_INQUIRY_MESSAGE =
   'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Laimoon & Lime, Blueberry & Coffee Cola — and would love to know more about your products, pricing, and ordering options.\n\nLooking forward to connecting with you!'

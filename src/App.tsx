@@ -16,6 +16,7 @@ import {
 import {
   AUDIENCES,
   EMAIL_INQUIRY_BODY,
+  EMAIL_INQUIRY_SUBJECT,
   ENQUIRY_INTERESTS,
   FLAVORS,
   LEGAL_CONTENT,
@@ -48,10 +49,10 @@ const CONNECT_APPS = [
     id: 'gmail',
     label: `Email ${OFFICIAL_EMAIL}`,
     title: `Gmail · ${OFFICIAL_EMAIL}`,
-    href: emailHref(),
+    href: gmailWebHref(),
     icon: MEDIA.gmailLogo,
     alt: 'Gmail',
-    external: false,
+    external: true,
   },
   {
     id: 'whatsapp',
@@ -117,7 +118,9 @@ function HeroTopBar({
             <img src={MEDIA.instagramLogo} alt="" decoding="async" />
           </a>
           <a
-            href={emailHref()}
+            href={gmailWebHref()}
+            target="_blank"
+            rel="noreferrer"
             className="social-circle"
             aria-label="Email ElanX Beverages"
             title={OFFICIAL_EMAIL}
@@ -587,7 +590,7 @@ function AboutPage({
   const [sent, setSent] = useState(false)
   const [enquiryLinks, setEnquiryLinks] = useState(() => ({
     mailto: emailHref(),
-    gmail: gmailWebHref(),
+    gmail: gmailWebHref(EMAIL_INQUIRY_SUBJECT, EMAIL_INQUIRY_BODY),
   }))
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -770,7 +773,11 @@ function AboutPage({
             </p>
 
             <div className="contact-links">
-              <a href={emailHref()}>
+              <a
+                href={gmailWebHref()}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <span className="contact-links__icon contact-links__icon--logo">
                   <img src={MEDIA.gmailLogo} alt="" decoding="async" />
                 </span>
