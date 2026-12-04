@@ -57,6 +57,41 @@ export const gmailWebHref = (
   return `https://mail.google.com/mail/?${parts.join('&')}`
 }
 
+/** Detects mobile/tablet browsers where mail.google.com redirects to the inbox UI instead of Compose. */
+export const isMobileDevice = (): boolean =>
+  typeof navigator !== 'undefined' &&
+  (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+
+/**
+ * Picks the compose target best suited to the current device:
+ * - Mobile/tablet: `mailto:` launches the native Gmail / Mail app compose view.
+ * - Desktop: `mail.google.com` compose works even without a desktop mail handler.
+ */
+export const emailLinkProps = (
+  subject: string = EMAIL_INQUIRY_SUBJECT,
+  body: string = EMAIL_INQUIRY_BODY,
+): { href: string; external: boolean } =>
+  isMobileDevice()
+    ? { href: emailHref(subject, body), external: false }
+    : { href: gmailWebHref(subject, body), external: true }
+
+/** Opens the device-appropriate email compose draft from JS event handlers. */
+export const openEmailCompose = (
+  subject: string = EMAIL_INQUIRY_SUBJECT,
+  body: string = EMAIL_INQUIRY_BODY,
+): void => {
+  const { href, external } = emailLinkProps(subject, body)
+  if (external) {
+    const popup = window.open(href, '_blank')
+    if (popup) {
+      popup.opener = null
+      return
+    }
+  }
+  window.location.assign(href)
+}
+
 const WHATSAPP_INQUIRY_MESSAGE =
   'Hello ElanX Beverages Team! ✨\n\nI’ve been exploring your signature sparkling range — Orange, Cola, Laimoon & Lime, Blueberry & Coffee Cola — and would love to know more about your products, pricing, and ordering options.\n\nLooking forward to connecting with you!'
 

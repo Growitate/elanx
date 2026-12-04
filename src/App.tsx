@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, type MouseEvent } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -24,7 +24,10 @@ import {
   WHATSAPP_MESSAGES,
   WHATSAPP_NUMBER,
   WHATSAPP_TEL,
-  gmailWebHref,
+  emailHref,
+  emailLinkProps,
+  isMobileDevice,
+  openEmailCompose,
   whatsappHref,
   type Flavor,
   type LegalKey,
@@ -39,35 +42,49 @@ import {
   WaveDivider,
 } from './components/Graphics'
 
-const CONNECT_APPS = [
-  {
-    id: 'gmail',
-    label: `Email ${OFFICIAL_EMAIL}`,
-    title: `Gmail · ${OFFICIAL_EMAIL}`,
-    href: gmailWebHref(),
-    icon: MEDIA.gmailLogo,
-    alt: 'Gmail',
-    external: true,
-  },
-  {
-    id: 'whatsapp',
-    label: `WhatsApp ${WHATSAPP_NUMBER}`,
-    title: `WhatsApp · ${WHATSAPP_NUMBER}`,
-    href: whatsappHref(WHATSAPP_MESSAGES.general),
-    icon: MEDIA.whatsappLogo,
-    alt: 'WhatsApp',
-    external: true,
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram — ElanX Beverages',
-    title: 'Instagram · ElanX Beverages',
-    href: 'https://instagram.com/elanxbeverages',
-    icon: MEDIA.instagramLogo,
-    alt: 'Instagram',
-    external: true,
-  },
-] as const
+const getConnectApps = () => {
+  const emailLink = emailLinkProps()
+  return [
+    {
+      id: 'gmail',
+      label: `Email ${OFFICIAL_EMAIL}`,
+      title: `Gmail · ${OFFICIAL_EMAIL}`,
+      href: emailLink.href,
+      icon: MEDIA.gmailLogo,
+      alt: 'Gmail',
+      external: emailLink.external,
+    },
+    {
+      id: 'whatsapp',
+      label: `WhatsApp ${WHATSAPP_NUMBER}`,
+      title: `WhatsApp · ${WHATSAPP_NUMBER}`,
+      href: whatsappHref(WHATSAPP_MESSAGES.general),
+      icon: MEDIA.whatsappLogo,
+      alt: 'WhatsApp',
+      external: true,
+    },
+    {
+      id: 'instagram',
+      label: 'Instagram — ElanX Beverages',
+      title: 'Instagram · ElanX Beverages',
+      href: 'https://instagram.com/elanxbeverages',
+      icon: MEDIA.instagramLogo,
+      alt: 'Instagram',
+      external: true,
+    },
+  ] as const
+}
+
+/** Ensures DevTools phone-emulation switches without reload also route via mailto: */
+const handleEmailAnchorClick = (
+  event: MouseEvent<HTMLAnchorElement>,
+  wasExternal: boolean,
+) => {
+  if (wasExternal && isMobileDevice()) {
+    event.preventDefault()
+    window.location.assign(emailHref())
+  }
+}
 
 const pageFromPath = (): Page => {
   if (window.location.pathname.startsWith('/products')) return 'products'
@@ -83,6 +100,8 @@ function HeroTopBar({
   onNavigate: (page: Page, flavorId?: string) => void
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const connectApps = getConnectApps()
+  const emailLink = emailLinkProps()
 
   useEffect(() => {
     if (!menuOpen) return
@@ -113,12 +132,13 @@ function HeroTopBar({
             <img src={MEDIA.instagramLogo} alt="" decoding="async" />
           </a>
           <a
-            href={gmailWebHref()}
-            target="_blank"
-            rel="noreferrer"
+            href={emailLink.href}
+            target={emailLink.external ? '_blank' : undefined}
+            rel={emailLink.external ? 'noreferrer' : undefined}
             className="social-circle"
             aria-label="Email ElanX Beverages"
             title={OFFICIAL_EMAIL}
+            onClick={(event) => handleEmailAnchorClick(event, emailLink.external)}
           >
             <img src={MEDIA.gmailLogo} alt="" decoding="async" />
           </a>
@@ -183,7 +203,7 @@ function HeroTopBar({
             Our story &amp; Contact
           </button>
           <div className="mobile-drawer__apps" aria-label="Connect channels">
-            {CONNECT_APPS.map((app) => (
+            {connectApps.map((app) => (
               <a
                 key={app.id}
                 href={app.href}
@@ -192,7 +212,10 @@ function HeroTopBar({
                 title={app.title}
                 target={app.external ? '_blank' : undefined}
                 rel={app.external ? 'noreferrer' : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => {
+                  if (app.id === 'gmail') handleEmailAnchorClick(event, app.external)
+                  setMenuOpen(false)
+                }}
               >
                 <img src={app.icon} alt={app.alt} decoding="async" />
               </a>
@@ -582,6 +605,8 @@ function AboutPage({
 }: {
   onNavigate: (page: Page, flavorId?: string) => void
 }) {
+  const emailLink = emailLinkProps()
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
@@ -593,13 +618,7 @@ function AboutPage({
     const message = String(form.get('message') ?? '').trim()
     const subject = `ElanX Beverages Enquiry (${interestLabel}) — ${name}`
     const body = `Name: ${name}\nEmail: ${email}\nInterest: ${interestLabel}\n\n${message}`
-    const nextGmail = gmailWebHref(subject, body)
-    const popup = window.open(nextGmail, '_blank')
-    if (popup) {
-      popup.opener = null
-    } else {
-      window.location.assign(nextGmail)
-    }
+    openEmailCompose(subject, body)
   }
 
   return (
@@ -765,9 +784,10 @@ function AboutPage({
 
             <div className="contact-links">
               <a
-                href={gmailWebHref()}
-                target="_blank"
-                rel="noreferrer"
+                href={emailLink.href}
+                target={emailLink.external ? '_blank' : undefined}
+                rel={emailLink.external ? 'noreferrer' : undefined}
+                onClick={(event) => handleEmailAnchorClick(event, emailLink.external)}
               >
                 <span className="contact-links__icon contact-links__icon--logo">
                   <img src={MEDIA.gmailLogo} alt="" decoding="async" />
@@ -868,6 +888,7 @@ function Footer({
   onNavigate: (page: Page, flavorId?: string) => void
   onLegal: (key: LegalKey) => void
 }) {
+  const connectApps = getConnectApps()
   return (
     <>
       <WaveDivider topColor={topWaveColor} bottomColor="#0f1842" />
@@ -944,7 +965,7 @@ function Footer({
             <div>
               <span>Connect</span>
               <div className="footer-connect-apps" aria-label="Connect channels">
-                {CONNECT_APPS.map((app) => (
+                {connectApps.map((app) => (
                   <a
                     key={app.id}
                     href={app.href}
@@ -953,6 +974,11 @@ function Footer({
                     title={app.title}
                     target={app.external ? '_blank' : undefined}
                     rel={app.external ? 'noreferrer' : undefined}
+                    onClick={
+                      app.id === 'gmail'
+                        ? (event) => handleEmailAnchorClick(event, app.external)
+                        : undefined
+                    }
                   >
                     <img src={app.icon} alt={app.alt} decoding="async" />
                   </a>
